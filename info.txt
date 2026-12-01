@@ -1,4 +1,4 @@
-VERSION           : 2026.11.28
+VERSION           : 2026.12.01
 --------------------------------
 MANUFACTURER      : Google
 MODEL 	          : Pixel 6a
