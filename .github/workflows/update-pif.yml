@@ -8,12 +8,12 @@ on:
       device:
         description: 'Target Pixel DEVICE codename (default: felix)'
         required: false
-        default: 'felix'
+        default: 'cubs'
         type: string
       channel:
         description: 'Build channel: canary | beta | any | track/id substring (e.g. beta5.1)'
         required: false
-        default: 'canary'
+        default: 'beta'
         type: string
       patch:
         description: 'Optional security patch override (YYYY-MM-DD)'
