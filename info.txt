@@ -1,18 +1,18 @@
 VERSION           : 2026.12.19
 --------------------------------
 MANUFACTURER      : Google
-MODEL 	          : Pixel Fold
-FINGERPRINT       : google/felix_beta/felix:CANARY/ZP11.261120.006/17159518:user/release-keys
+MODEL 	          : Pixel 11
+FINGERPRINT       : google/cubs_beta/cubs:18/DP21.261204.009/17239458:user/release-keys
 BRAND             : google
-PRODUCT           : felix_beta
-DEVICE            : felix
-RELEASE           : CANARY
-TRACK             : Canary 202612 (canary-202612)
-ID                : ZP11.261120.006
-INCREMENTAL       : 17159518
+PRODUCT           : cubs_beta
+DEVICE            : cubs
+RELEASE           : 18
+TRACK             : Beta 2 (daifuku-beta2)
+ID                : DP21.261204.009
+INCREMENTAL       : 17239458
 TYPE              : user
 TAGS              : release-keys
-SECURITY PATCH    : 2026-12-05
-FIRST API LEVEL   : 33
+SECURITY PATCH    : 2026-11-05
+FIRST API LEVEL   : 37
 SPOOF VENDING SDK : false
 KEYBOX            : CUSTOM (5)
