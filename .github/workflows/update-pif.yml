@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       device:
-        description: 'Target Pixel DEVICE codename (default: felix)'
+        description: 'Target Pixel DEVICE codename (default: cubs)'
         required: false
         default: 'cubs'
         type: string
@@ -49,7 +49,7 @@ jobs:
 
       - name: Build updated PIF.apk & JSON
         env:
-          DEVICE: ${{ github.event.inputs.device || 'felix' }}
+          DEVICE: ${{ github.event.inputs.device || 'cubs' }}
           CHANNEL: ${{ github.event.inputs.channel || 'canary' }}
           PATCH: ${{ github.event.inputs.patch }}
         run: |
