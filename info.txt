@@ -1,4 +1,4 @@
-VERSION           : 2026.12.19
+VERSION           : 2026.12.21
 --------------------------------
 MANUFACTURER      : Google
 MODEL 	          : Pixel 11
