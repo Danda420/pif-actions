@@ -37,7 +37,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          ref: fingerprint
+          ref: main
 
       - name: Install apktool & xmllint
         run: |
@@ -73,7 +73,7 @@ jobs:
           git add PIF.apk info.txt pif.json
           if ! git diff --cached --quiet; then
             git commit -m "update"
-            git push -f origin fingerprint
+            git push -f origin main
           else
             echo "No changes to commit."
           fi
