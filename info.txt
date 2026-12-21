@@ -2,14 +2,14 @@ VERSION           : 2026.12.21
 --------------------------------
 MANUFACTURER      : Google
 MODEL 	          : Pixel 11
-FINGERPRINT       : google/cubs_beta/cubs:18/DP21.261204.009/17239458:user/release-keys
+FINGERPRINT       : google/cubs_beta/cubs:17/DP11.261109.008.A1/17161117:user/release-keys
 BRAND             : google
 PRODUCT           : cubs_beta
 DEVICE            : cubs
-RELEASE           : 18
-TRACK             : Beta 2 (daifuku-beta2)
-ID                : DP21.261204.009
-INCREMENTAL       : 17239458
+RELEASE           : 17
+TRACK             : Beta 5.1 (cinnamonbun-qpr3-beta5.1)
+ID                : DP11.261109.008.A1
+INCREMENTAL       : 17161117
 TYPE              : user
 TAGS              : release-keys
 SECURITY PATCH    : 2026-11-05
