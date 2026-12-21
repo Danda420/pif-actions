@@ -20,6 +20,11 @@ on:
         required: false
         default: ''
         type: string
+      anchor:
+        description: 'Optional build incremental to pin (e.g. 17161117); default: newest'
+        required: false
+        default: ''
+        type: string
 
 permissions:
   contents: write
