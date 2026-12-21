@@ -4,6 +4,7 @@ set -e
 TARGET_DEVICE=""
 CHANNEL="canary"
 PATCH_OVERRIDE=""
+ANCHOR=""
 LIST_ONLY=false
 DRY_RUN=false
 
@@ -13,6 +14,7 @@ Usage: update_pif-fp [options] [device]
 
   -d, --device <codename>   Target Pixel codename (default: felix)
   -c, --channel <name>      canary | beta | any | <track/id substring> (default: canary)
+  -a, --anchor <incremental> Pin a specific build (e.g. 17161117); default: newest
   -p, --patch <YYYY-MM-DD>   Override the security patch level
   -l, --list                List matching builds and exit
   -n, --dry-run             Print the generated properties and exit
@@ -22,6 +24,7 @@ Examples:
   update_pif-fp -d cubs -c beta
   update_pif-fp -d felix -c canary
   update_pif-fp -d cubs -c beta5.1
+  update_pif-fp -d cubs -c beta -a 17161117
 USAGE
 }
 
@@ -29,6 +32,7 @@ while [ $# -gt 0 ]; do
 	case "$1" in
 		-d|--device)  TARGET_DEVICE="$2"; shift 2 ;;
 		-c|--channel) CHANNEL="$2"; shift 2 ;;
+		-a|--anchor)  ANCHOR="$2"; shift 2 ;;
 		-p|--patch)   PATCH_OVERRIDE="$2"; shift 2 ;;
 		-l|--list)    LIST_ONLY=true; shift ;;
 		-n|--dry-run) DRY_RUN=true; shift ;;
@@ -226,6 +230,18 @@ if [ "$LIST_ONLY" = true ]; then
 	printf '%-10s %-24s %-30s %-14s %s\n' BUILD_ID CANDIDATE TRACK_ID TRACK KIND
 	printf '%s' "$SORTED" | awk -F'\t' '{printf "%-10s %-24s %-30s %-14s %s\n", $1, $2, $3, $4, ($6=="true"?"canary":"beta")}'
 	exit 0
+fi
+
+if [ -n "$ANCHOR" ]; then
+	ANCHORED="$(printf '%s' "$SORTED" | awk -F'\t' -v a="$ANCHOR" '$1 == a')"
+	if [ -z "$ANCHORED" ]; then
+		echo "Error: no build with incremental '$ANCHOR' for $PRODUCT (channel '$CHANNEL')." >&2
+		echo "Available incrementals:" >&2
+		printf '%s' "$SORTED" | cut -f1,2 >&2
+		exit 1
+	fi
+	SORTED="$ANCHORED"
+	echo "Anchored to build: $ANCHOR"
 fi
 
 BEST="$(printf '%s' "$SORTED" | head -n1)"
