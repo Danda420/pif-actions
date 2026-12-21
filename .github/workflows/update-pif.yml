@@ -57,6 +57,7 @@ jobs:
           DEVICE: ${{ github.event.inputs.device || 'cubs' }}
           CHANNEL: ${{ github.event.inputs.channel || 'canary' }}
           PATCH: ${{ github.event.inputs.patch }}
+          ANCHOR: ${{ github.event.inputs.anchor || '17161117' }}
         run: |
           chmod +x ./update_pif-fp
           args=(--device "$DEVICE" --channel "$CHANNEL")
